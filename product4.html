@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HyperX QuadCast 2 — ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="cart.html" class="cart-link">Корзина</a>
+      </nav>
+      <form class="search" action="#" method="get" onsubmit="return false;">
+        <input type="search" placeholder="Поиск товаров…" autocomplete="off">
+      </form>
+    </div>
+  </header>
+  <main class="product-page">
+    <div class="product-top">
+      <div class="product-gallery"><img src="mirra.webp" alt="HyperX QuadCast 2"></div>
+      <div class="product-info" data-product data-product-id="EM-1005" data-product-name="HyperX QuadCast 2" data-product-price="93990" data-product-image="mirra.webp">
+        <h1>HyperX QuadCast 2</h1>
+        <p class="sku">Артикул: EM-1005</p>
+        <p class="price-large">₸93 990</p>
+        <p class="short-desc">Профессиональный USB-микрофон для стриминга и подкастов.</p>
+        <div style="margin:16px 0;display:flex;align-items:center;gap:12px;">
+          <label style="text-transform:none;font-size:.88rem;font-weight:600;color:var(--text);letter-spacing:0;margin:0;">Количество</label>
+          <select class="qty-select" id="qty-select">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+          <button class="btn" type="button" data-add-cart="EM-1005">В корзину</button>
+        </div>
+        <ul class="specs"><li>Тип: конденсаторный</li><li>Частотный диапазон: 20–20 000 Гц</li><li>Подключение: USB-C</li></ul>
+      </div>
+    </div>
+    <section class="product-description"><h2>Описание</h2><p>HyperX QuadCast 2 — флагманский USB-микрофон с четырьмя диаграммами направленности и встроенной антивибрационной подвеской. Светодиодная подсветка, сенсорный mute и кристальный звук делают его идеальным выбором для стримеров и создателей контента.</p></section>
+    <section class="product-reviews">
+      <h2>Отзывы покупателей</h2>
+      <article class="review">
+        <div class="review-head"><strong>Дмитрий</strong><span class="rating">★★★★★</span><span class="date">2025-10-01</span></div>
+        <p>Просто топ! Звук кристальный, дизайн крутой. Рекомендую.</p>
+      </article>
+      <article class="review">
+        <div class="review-head"><strong>Светлана</strong><span class="rating">★★★★☆</span><span class="date">2025-09-15</span></div>
+        <p>Отличный микрофон для подкастов, шумоподавление на уровне.</p>
+      </article>
+      <form class="review-form" action="#" method="post">
+        <h3>Оставить отзыв</h3>
+        <label>Имя</label><input type="text" name="name" required>
+        <label>Рейтинг</label>
+        <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>Комментарий</label><textarea name="comment" rows="4"></textarea>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены.</p>
+    </div>
+  </footer>
+  <script src="cart.js"></script>
+</body>
+</html>

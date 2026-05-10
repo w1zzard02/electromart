@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Samsung Galaxy Tab S9 — ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="cart.html" class="cart-link">Корзина</a>
+      </nav>
+      <form class="search" action="#" method="get" onsubmit="return false;">
+        <input type="search" placeholder="Поиск товаров…" autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <main class="product-page">
+    <div class="product-top">
+      <div class="product-gallery">
+        <img src="samsa.webp" alt="Samsung Galaxy Tab S9">
+      </div>
+      <div class="product-info" data-product data-product-id="EM-1003" data-product-name="Samsung Galaxy Tab S9" data-product-price="449990" data-product-image="samsa.webp">
+        <h1>Samsung Galaxy Tab S9</h1>
+        <p class="sku">Артикул: EM-1003</p>
+        <p class="price-large">₸449 990</p>
+        <p class="short-desc">Планшет с AMOLED дисплеем и поддержкой S Pen.</p>
+        <div style="margin:16px 0;display:flex;align-items:center;gap:12px;">
+          <label style="text-transform:none;font-size:.88rem;font-weight:600;color:var(--text);letter-spacing:0;margin:0;">Количество</label>
+          <select class="qty-select" id="qty-select" name="qty">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+          <button class="btn" type="button" data-add-cart="EM-1003">В корзину</button>
+        </div>
+        <ul class="specs">
+          <li>Экран: 11" AMOLED 120Hz</li>
+          <li>Память: 128 ГБ</li>
+          <li>Аккумулятор: 8400 мА·ч</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="product-description">
+      <h2>Описание</h2>
+      <p>Samsung Galaxy Tab S9 — флагманский планшет с ярким AMOLED-экраном и мощным чипом Snapdragon 8 Gen 2. В комплекте идёт стилус S Pen, который превращает работу с документами и рисование в настоящее удовольствие.</p>
+    </section>
+
+    <section class="product-reviews">
+      <h2>Отзывы покупателей</h2>
+      <article class="review">
+        <div class="review-head">
+          <strong>Артём</strong>
+          <span class="rating">★★★★★</span>
+          <span class="date">2025-09-05</span>
+        </div>
+        <p>Отличный планшет, экран просто шикарный. S Pen очень удобен.</p>
+      </article>
+      <article class="review">
+        <div class="review-head">
+          <strong>Алина</strong>
+          <span class="rating">★★★★☆</span>
+          <span class="date">2025-08-20</span>
+        </div>
+        <p>Быстрый, красивый, прилагается стилус. Очень доволен покупкой.</p>
+      </article>
+      <form class="review-form" action="#" method="post">
+        <h3>Оставить отзыв</h3>
+        <label>Имя</label>
+        <input type="text" name="name" required>
+        <label>Рейтинг</label>
+        <select name="rating">
+          <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+        </select>
+        <label>Комментарий</label>
+        <textarea name="comment" rows="4"></textarea>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

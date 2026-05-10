@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Оформление — ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="cart.html" class="cart-link">Корзина</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Оформление заказа</h1>
+      <p>Введите данные для доставки и оплаты</p>
+    </div>
+  </div>
+
+  <main style="max-width:1280px;margin:0 auto;padding:40px 32px 60px;">
+    <div class="checkout-grid">
+      <section class="checkout-form">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;margin-bottom:20px;">Данные покупателя</h2>
+        <form id="checkout-form">
+          <label>ФИО</label>
+          <input type="text" name="name" required placeholder="Иванов Иван Иванович">
+          <label>Телефон</label>
+          <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+          <label>Адрес доставки</label>
+          <input type="text" name="address" required placeholder="Город, улица, дом, квартира">
+
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin:24px 0 16px;">Оплата картой</h3>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:-12px;margin-bottom:16px;">Введите данные карты для оплаты</p>
+          <label>Номер карты</label>
+          <input type="text" name="cardnumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+          <div class="card-row">
+            <div>
+              <label>Срок действия</label>
+              <input type="text" name="exp" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div>
+              <label>CVV</label>
+              <input type="text" name="cvv" placeholder="123" maxlength="3" required>
+            </div>
+          </div>
+
+          <button class="btn" type="submit" style="width:100%;margin-top:8px;padding:14px;font-size:1rem;">
+            Оплатить и подтвердить
+          </button>
+        </form>
+      </section>
+
+      <aside class="order-summary">
+        <h2>Ваш заказ</h2>
+        <div id="checkout-summary-items"></div>
+        <div class="summary-total">
+          <span>Итого:</span>
+          <span id="checkout-total">₸0</span>
+        </div>
+        <p class="secure-note">🔒 Платёж защищён. Для реальной обработки карт подключите платёжный шлюз (Kaspi, Halyk Bank и др.)</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

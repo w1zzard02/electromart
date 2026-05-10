@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Каталог — ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C8102E;
+      --red-light: #e63950;
+      --red-pale: #fff0f3;
+      --red-glow: rgba(200, 16, 46, 0.15);
+      --white: #ffffff;
+      --off-white: #fafafa;
+      --glass: rgba(255,255,255,0.82);
+      --glass-border: rgba(200,16,46,0.1);
+      --text: #1a1014;
+      --muted: #7a6870;
+      --shadow: 0 8px 40px rgba(200,16,46,0.07), 0 2px 12px rgba(0,0,0,0.05);
+      --shadow-hover: 0 20px 60px rgba(200,16,46,0.13), 0 4px 20px rgba(0,0,0,0.09);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 24px rgba(200,16,46,0.06);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--red); }
+
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+
+    .main-nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active { color: var(--red); background: var(--red-pale); }
+
+    .cart-link {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+    }
+
+    .cart-link:hover { background: var(--red-light) !important; }
+
+    .search {
+      display: flex;
+      align-items: center;
+      background: var(--off-white);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .search:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+
+    .search input {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      width: 200px;
+      outline: none;
+    }
+
+    /* HERO */
+    .catalog-hero {
+      background: linear-gradient(135deg, #1a1014 0%, #3d1520 55%, var(--red) 100%);
+      padding: 52px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 75% 50%, rgba(200,16,46,0.35) 0%, transparent 65%);
+    }
+
+    .catalog-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .catalog-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .catalog-hero p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* LAYOUT */
+    .catalog-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 275px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* FILTER PANEL */
+    .filter-panel {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      position: sticky;
+      top: 88px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .filter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .filter-reset {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--red);
+      cursor: pointer;
+      font-weight: 500;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .filter-reset:hover { background: var(--red-pale); }
+
+    .filter-section { margin-bottom: 26px; }
+
+    .filter-section:last-child { margin-bottom: 0; }
+
+    .filter-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 11px;
+      display: block;
+    }
+
+    /* Category pills */
+    .cat-pills { display: flex; flex-direction: column; gap: 5px; }
+
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .cat-pill:hover { background: var(--red-pale); border-color: rgba(200,16,46,0.15); }
+
+    .cat-pill.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 0 4px 14px var(--red-glow);
+    }
+
+    .cat-count {
+      margin-left: auto;
+      font-size: 0.74rem;
+      opacity: 0.6;
+      font-weight: 400;
+    }
+
+    .cat-pill.active .cat-count { opacity: 0.75; }
+
+    /* Price */
+    .price-range-display {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .price-range-display span { color: var(--red); }
+
+    .slider-track {
+      height: 4px;
+      background: #f0e8ea;
+      border-radius: 4px;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .slider-fill {
+      position: absolute;
+      height: 100%;
+      background: var(--red);
+      border-radius: 4px;
+    }
+
+    .price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .price-input-box {
+      position: relative;
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .price-input-box:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+
+    .price-input-box label {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .price-input-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 3px 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Sort */
+    .sort-select {
+      width: 100%;
+      padding: 10px 36px 10px 13px;
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8102E' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .sort-select:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+
+    /* CATALOG SECTION */
+    .catalog-section {}
+
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .catalog-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .catalog-count {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Active tags */
+    .active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+      min-height: 0;
+    }
+
+    .active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      background: var(--red-pale);
+      border: 1px solid rgba(200,16,46,0.18);
+      border-radius: 20px;
+      font-size: 0.79rem;
+      color: var(--red);
+      font-weight: 500;
+    }
+
+    .active-tag button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--red);
+      font-size: 0.85rem;
+      line-height: 1;
+      padding: 0;
+      opacity: 0.65;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+    }
+
+    .active-tag button:hover { opacity: 1; }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1.5px solid rgba(200,16,46,0.06);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(200,16,46,0.16);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      background: linear-gradient(135deg, #fff8f9, #fff0f2);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 190px;
+    }
+
+    .product-img-wrap img {
+      max-width: 100%;
+      height: 145px;
+      object-fit: contain;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    .product-badge {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-cat-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      margin-bottom: 5px;
+    }
+
+    .product-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 14px;
+      margin-top: auto;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-detail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      font-weight: 500;
+      font-family: inherit;
+      text-decoration: none;
+      border: 1.5px solid var(--glass-border);
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-detail:hover { border-color: var(--red); color: var(--red); background: var(--red-pale); }
+
+    .btn-cart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-cart:hover { background: var(--red-light); transform: translateY(-1px); box-shadow: 0 4px 14px var(--red-glow); }
+
+    /* NO RESULTS */
+    .no-results {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 24px;
+      text-align: center;
+      grid-column: 1/-1;
+    }
+
+    .no-results.visible { display: flex; }
+
+    .no-results-icon { font-size: 3rem; margin-bottom: 14px; opacity: 0.3; }
+
+    .no-results h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .no-results p { font-size: 0.88rem; color: var(--muted); }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--glass-border);
+      padding: 26px 0;
+      margin-top: 60px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-inner p { font-size: 0.83rem; color: var(--muted); }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    /* TOAST */
+    #em-toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      background: var(--red);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .88rem;
+      box-shadow: 0 8px 32px rgba(200,16,46,0.28);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .catalog-layout { grid-template-columns: 1fr; padding: 20px; }
+      .filter-panel { position: static; }
+      .cat-pills { flex-direction: row; flex-wrap: wrap; }
+      .cat-pill { flex: 1 0 auto; min-width: 120px; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 16px; gap: 12px; }
+      .catalog-hero { padding: 36px 16px; }
+      .catalog-hero h1 { font-size: 2rem; }
+      .catalog-layout { padding: 16px; }
+      .search input { width: 130px; }
+      .main-nav a:not(.cart-link) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html" class="active">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="cart.html" class="cart-link">Корзина</a>
+      </nav>
+      <form class="search" action="#" method="get" onsubmit="return false;">
+        <input type="search" id="header-search" placeholder="Поиск товаров…" autocomplete="off" oninput="applyFilters()">
+      </form>
+    </div>
+  </header>
+
+  <div class="catalog-hero">
+    <div class="catalog-hero-inner">
+      <h1>Каталог товаров</h1>
+      <p>Смартфоны, ноутбуки, аксессуары и многое другое</p>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+
+    <!-- FILTERS -->
+    <aside class="filter-panel">
+      <div class="filter-header">
+        <span class="filter-title">Фильтры</span>
+        <button class="filter-reset" onclick="resetFilters()">Сбросить</button>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Категория</span>
+        <div class="cat-pills" id="cat-pills">
+          <button class="cat-pill active" data-cat="all" onclick="selectCat(this)">
+            Все товары <span class="cat-count" id="cnt-all">6</span>
+          </button>
+          <button class="cat-pill" data-cat="Смартфоны" onclick="selectCat(this)">
+            📱 Смартфоны <span class="cat-count" id="cnt-Смартфоны">1</span>
+          </button>
+          <button class="cat-pill" data-cat="Ноутбуки" onclick="selectCat(this)">
+            💻 Ноутбуки <span class="cat-count" id="cnt-Ноутбуки">1</span>
+          </button>
+          <button class="cat-pill" data-cat="Планшеты" onclick="selectCat(this)">
+            📟 Планшеты <span class="cat-count" id="cnt-Планшеты">1</span>
+          </button>
+          <button class="cat-pill" data-cat="Аксессуары" onclick="selectCat(this)">
+            🎧 Аксессуары <span class="cat-count" id="cnt-Аксессуары">2</span>
+          </button>
+          <button class="cat-pill" data-cat="Мониторы" onclick="selectCat(this)">
+            🖥 Мониторы <span class="cat-count" id="cnt-Мониторы">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Диапазон цен</span>
+        <div class="price-range-display">
+          <span id="disp-min">₸0</span>
+          <span id="disp-max">₸999 990</span>
+        </div>
+        <div class="slider-track">
+          <div class="slider-fill" id="slider-fill"></div>
+        </div>
+        <div class="price-inputs">
+          <div class="price-input-box">
+            <label>от</label>
+            <input type="number" id="price-min" value="0" min="0" max="999990" step="10000" oninput="onPriceInput()">
+          </div>
+          <div class="price-input-box">
+            <label>до</label>
+            <input type="number" id="price-max" value="999990" min="0" max="999990" step="10000" oninput="onPriceInput()">
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Сортировка</span>
+        <select class="sort-select" id="sort-select" onchange="applyFilters()">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="name-asc">По названию А–Я</option>
+          <option value="name-desc">По названию Я–А</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <section class="catalog-section">
+      <div class="catalog-toolbar">
+        <div>
+          <div class="catalog-title">Каталог</div>
+          <div class="catalog-count" id="result-count">Показано 6 товаров</div>
+        </div>
+      </div>
+
+      <div class="active-tags" id="active-tags"></div>
+
+      <div class="products-grid" id="products-grid">
+
+        <article class="product-card"
+          data-id="EM-1001" data-name="Xiaomi 17 Pro Max"
+          data-price="999990" data-cat="Смартфоны"
+          data-image="xiaomi.webp" data-href="product.html">
+          <div class="product-img-wrap">
+            <span class="product-badge">Хит</span>
+            <img src="xiaomi.webp" alt="Xiaomi 17 Pro Max">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Смартфоны</div>
+            <h3>Xiaomi 17 Pro Max</h3>
+            <p class="price">₸999 990</p>
+            <div class="card-actions">
+              <a href="product.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1001" data-product-name="Xiaomi 17 Pro Max" data-product-price="999990" data-product-image="xiaomi.webp">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-id="EM-1002" data-name="Acer Nitro V15"
+          data-price="399990" data-cat="Ноутбуки"
+          data-image="acer.webp" data-href="product1.html">
+          <div class="product-img-wrap">
+            <img src="acer.webp" alt="Acer Nitro V15">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Ноутбуки</div>
+            <h3>Acer Nitro V15</h3>
+            <p class="price">₸399 990</p>
+            <div class="card-actions">
+              <a href="product1.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1002" data-product-name="Acer Nitro V15" data-product-price="399990" data-product-image="acer.webp">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-id="EM-1003" data-name="Samsung Galaxy Tab S9"
+          data-price="449990" data-cat="Планшеты"
+          data-image="samsa.webp" data-href="product2.html">
+          <div class="product-img-wrap">
+            <img src="samsa.webp" alt="Samsung Galaxy Tab S9">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Планшеты</div>
+            <h3>Samsung Galaxy Tab S9</h3>
+            <p class="price">₸449 990</p>
+            <div class="card-actions">
+              <a href="product2.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1003" data-product-name="Samsung Galaxy Tab S9" data-product-price="449990" data-product-image="samsa.webp">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-id="EM-1004" data-name="AirPods 3"
+          data-price="99990" data-cat="Аксессуары"
+          data-image="airpods.jpg" data-href="product3.html">
+          <div class="product-img-wrap">
+            <img src="airpods.jpg" alt="AirPods 3">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Аксессуары</div>
+            <h3>AirPods 3</h3>
+            <p class="price">₸99 990</p>
+            <div class="card-actions">
+              <a href="product3.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1004" data-product-name="AirPods 3" data-product-price="99990" data-product-image="airpods.jpg">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-id="EM-1005" data-name="HyperX QuadCast 2"
+          data-price="93990" data-cat="Аксессуары"
+          data-image="mirra.webp" data-href="product4.html">
+          <div class="product-img-wrap">
+            <img src="mirra.webp" alt="HyperX QuadCast 2">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Аксессуары</div>
+            <h3>HyperX QuadCast 2</h3>
+            <p class="price">₸93 990</p>
+            <div class="card-actions">
+              <a href="product4.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1005" data-product-name="HyperX QuadCast 2" data-product-price="93990" data-product-image="mirra.webp">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-id="EM-1006" data-name="ASUS ROG Swift PG27UCDM"
+          data-price="699990" data-cat="Мониторы"
+          data-image="monitor.webp" data-href="product5.html">
+          <div class="product-img-wrap">
+            <img src="monitor.webp" alt="ASUS ROG Swift">
+          </div>
+          <div class="product-info">
+            <div class="product-cat-label">Мониторы</div>
+            <h3>ASUS ROG Swift PG27UCDM</h3>
+            <p class="price">₸699 990</p>
+            <div class="card-actions">
+              <a href="product5.html" class="btn-detail">Подробнее</a>
+              <button class="btn-cart" data-add-cart="EM-1006" data-product-name="ASUS ROG Swift PG27UCDM" data-product-price="699990" data-product-image="monitor.webp">+ Корзина</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="no-results" id="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить фильтры или поисковый запрос</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    const PRICE_MAX = 999990;
+
+    const state = {
+      cat: 'all',
+      priceMin: 0,
+      priceMax: PRICE_MAX,
+      sort: 'default',
+      search: ''
+    };
+
+    function fmt(n) {
+      return '₸' + n.toLocaleString('ru-KZ');
+    }
+
+    function selectCat(btn) {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      state.cat = btn.dataset.cat;
+      applyFilters();
+    }
+
+    function onPriceInput() {
+      let min = parseInt(document.getElementById('price-min').value) || 0;
+      let max = parseInt(document.getElementById('price-max').value) || PRICE_MAX;
+      min = Math.max(0, Math.min(min, PRICE_MAX));
+      max = Math.max(0, Math.min(max, PRICE_MAX));
+      if (min > max) min = max;
+      state.priceMin = min;
+      state.priceMax = max;
+      updateSlider();
+      updatePriceDisplay();
+      applyFilters();
+    }
+
+    function updateSlider() {
+      const fill = document.getElementById('slider-fill');
+      const p1 = (state.priceMin / PRICE_MAX) * 100;
+      const p2 = (state.priceMax / PRICE_MAX) * 100;
+      fill.style.left = p1 + '%';
+      fill.style.width = (p2 - p1) + '%';
+    }
+
+    function updatePriceDisplay() {
+      document.getElementById('disp-min').textContent = fmt(state.priceMin);
+      document.getElementById('disp-max').textContent = fmt(state.priceMax);
+    }
+
+    function applyFilters() {
+      state.sort = document.getElementById('sort-select').value;
+      state.search = (document.getElementById('header-search').value || '').toLowerCase().trim();
+
+      const cards = Array.from(document.querySelectorAll('#products-grid .product-card'));
+      let visible = [];
+
+      cards.forEach(card => {
+        const price = parseInt(card.dataset.price);
+        const cat = card.dataset.cat;
+        const name = card.dataset.name.toLowerCase();
+
+        const ok = (state.cat === 'all' || cat === state.cat)
+          && price >= state.priceMin && price <= state.priceMax
+          && (!state.search || name.includes(state.search));
+
+        card.style.display = ok ? '' : 'none';
+        if (ok) visible.push(card);
+      });
+
+      // Sort
+      const grid = document.getElementById('products-grid');
+      [...visible].sort((a, b) => {
+        const pa = parseInt(a.dataset.price), pb = parseInt(b.dataset.price);
+        const na = a.dataset.name, nb = b.dataset.name;
+        if (state.sort === 'price-asc') return pa - pb;
+        if (state.sort === 'price-desc') return pb - pa;
+        if (state.sort === 'name-asc') return na.localeCompare(nb, 'ru');
+        if (state.sort === 'name-desc') return nb.localeCompare(na, 'ru');
+        return 0;
+      }).forEach(c => grid.appendChild(c));
+
+      // Count
+      document.getElementById('result-count').textContent =
+        visible.length === 0
+          ? 'Ничего не найдено'
+          : `Показано ${visible.length} из ${cards.length} товаров`;
+
+      document.getElementById('no-results').classList.toggle('visible', visible.length === 0);
+
+      renderTags();
+    }
+
+    function renderTags() {
+      const c = document.getElementById('active-tags');
+      c.innerHTML = '';
+
+      if (state.cat !== 'all') {
+        addTag(c, state.cat, () => {
+          state.cat = 'all';
+          document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+          document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+          applyFilters();
+        });
+      }
+
+      if (state.priceMin > 0 || state.priceMax < PRICE_MAX) {
+        addTag(c, fmt(state.priceMin) + ' – ' + fmt(state.priceMax), () => {
+          state.priceMin = 0;
+          state.priceMax = PRICE_MAX;
+          document.getElementById('price-min').value = 0;
+          document.getElementById('price-max').value = PRICE_MAX;
+          updateSlider();
+          updatePriceDisplay();
+          applyFilters();
+        });
+      }
+
+      if (state.search) {
+        addTag(c, '"' + state.search + '"', () => {
+          state.search = '';
+          document.getElementById('header-search').value = '';
+          applyFilters();
+        });
+      }
+    }
+
+    function addTag(container, label, onRemove) {
+      const el = document.createElement('div');
+      el.className = 'active-tag';
+      el.innerHTML = label + '<button title="Убрать">✕</button>';
+      el.querySelector('button').addEventListener('click', onRemove);
+      container.appendChild(el);
+    }
+
+    function resetFilters() {
+      state.cat = 'all'; state.priceMin = 0; state.priceMax = PRICE_MAX;
+      state.sort = 'default'; state.search = '';
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+      document.getElementById('price-min').value = 0;
+      document.getElementById('price-max').value = PRICE_MAX;
+      document.getElementById('sort-select').value = 'default';
+      document.getElementById('header-search').value = '';
+      updateSlider(); updatePriceDisplay(); applyFilters();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSlider();
+      updatePriceDisplay();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

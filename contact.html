@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Контакты — ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html" class="active">Контакты</a>
+        <a href="cart.html" class="cart-link">Корзина</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Контакты</h1>
+      <p>Напишите нам — ответим в течение 24 часов</p>
+    </div>
+  </div>
+
+  <main style="max-width:1280px;margin:0 auto;padding:40px 32px 60px;display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start;">
+
+    <div class="info-block" style="margin-bottom:0;">
+      <h2>Написать нам</h2>
+      <form action="#" method="post">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Иван Иванов">
+        <label>Email</label>
+        <input type="email" placeholder="email@example.com">
+        <label>Сообщение</label>
+        <textarea rows="5" placeholder="Ваш вопрос или предложение…"></textarea>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="info-block">
+        <h2>Наши контакты</h2>
+        <p>📞 Телефон: +7 (727) 123-45-67</p>
+        <p>✉️ Email: support@electromart.kz</p>
+        <p>📍 Алматы, ул. Абая 150</p>
+      </div>
+      <div class="info-block">
+        <h2>Часы работы</h2>
+        <p>Пн–Пт: 09:00 – 19:00</p>
+        <p>Сб–Вс: 10:00 – 17:00</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

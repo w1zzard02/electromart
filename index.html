@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ElectroMart — Главная</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Electro<span>Mart</span></a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="cart.html" class="cart-link" id="cart-nav-link">Корзина</a>
+      </nav>
+      <form class="search" action="#" method="get" onsubmit="return false;">
+        <input type="search" placeholder="Поиск товаров…" autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Быстрая доставка. Надёжные цены.</h1>
+        <p>Лучшие смартфоны, ноутбуки и аксессуары по ценам в тенге.</p>
+        <a class="btn" href="catalog.html">Посмотреть каталог</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feature"><a href="22.html">🚀 Быстрая доставка</a></div>
+    <div class="feature"><a href="11.html">💳 Оплата картой (₸)</a></div>
+    <div class="feature"><a href="33.html">🛡 Гарантия и возврат</a></div>
+  </div>
+
+  <section class="top-products">
+    <h2>Топ товары</h2>
+    <div class="products-grid">
+
+      <article class="product-card">
+        <img src="xiaomi.webp" alt="Xiaomi 17 pro max">
+        <h3>Xiaomi 17 Pro Max</h3>
+        <p class="price">₸999 990</p>
+        <div class="card-actions">
+          <a href="product.html" class="btn-detail">Подробнее</a>
+          <button class="btn-cart"
+            data-add-cart="EM-1001"
+            data-product-name="Xiaomi 17 Pro Max"
+            data-product-price="999990"
+            data-product-image="xiaomi.webp">+ Корзина</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="acer.webp" alt="Acer Nitro V15">
+        <h3>Acer Nitro V15</h3>
+        <p class="price">₸399 990</p>
+        <div class="card-actions">
+          <a href="product1.html" class="btn-detail">Подробнее</a>
+          <button class="btn-cart"
+            data-add-cart="EM-1002"
+            data-product-name="Acer Nitro V15"
+            data-product-price="399990"
+            data-product-image="acer.webp">+ Корзина</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="samsa.webp" alt="Samsung Galaxy Tab S9">
+        <h3>Samsung Galaxy Tab S9</h3>
+        <p class="price">₸449 990</p>
+        <div class="card-actions">
+          <a href="product2.html" class="btn-detail">Подробнее</a>
+          <button class="btn-cart"
+            data-add-cart="EM-1003"
+            data-product-name="Samsung Galaxy Tab S9"
+            data-product-price="449990"
+            data-product-image="samsa.webp">+ Корзина</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="airpods.jpg" alt="AirPods 3">
+        <h3>AirPods 3</h3>
+        <p class="price">₸99 990</p>
+        <div class="card-actions">
+          <a href="product3.html" class="btn-detail">Подробнее</a>
+          <button class="btn-cart"
+            data-add-cart="EM-1004"
+            data-product-name="AirPods 3"
+            data-product-price="99990"
+            data-product-image="airpods.jpg">+ Корзина</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Electro<span>Mart</span></div>
+      <p>© 2025 ElectroMart — все права защищены. Валюта: тенге (₸)</p>
+      <nav class="footer-nav">
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>
